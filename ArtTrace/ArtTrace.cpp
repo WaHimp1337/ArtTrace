@@ -248,7 +248,7 @@ void SetNewBitmap(Gdiplus::Bitmap* newBmp) {
     }
     else {
         delete newBmp;
-        MessageBox(g_hwndControl, L"Не удалось загрузить изображение!", L"Ошибка", MB_OK | MB_ICONERROR);
+        MessageBox(g_hwndControl, L"Failed to load the image.", L"Error", MB_OK | MB_ICONERROR);
     }
 }
 
@@ -485,7 +485,7 @@ public:
             ReleaseStgMedium(&stgText);
         }
 
-        MessageBox(g_hwndControl, L"Не удалось распознать формат картинки из браузера.", L"Ошибка", MB_OK | MB_ICONWARNING);
+        MessageBox(g_hwndControl, L"Could not recognize an image from the browser.", L"Warning", MB_OK | MB_ICONWARNING);
         return S_OK;
     }
 };
@@ -693,7 +693,7 @@ LRESULT CALLBACK ImageWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                 fmt.SetLineAlignment(Gdiplus::StringAlignmentCenter);
 
                 Gdiplus::RectF layoutRect(0, 0, (Gdiplus::REAL)w, (Gdiplus::REAL)h);
-                g.DrawString(L"Перетащите изображение сюда\nили из браузера на панель", -1, &font, layoutRect, &fmt, &textBrush);
+                g.DrawString(L"Drop an image here\nor drag it from your browser", -1, &font, layoutRect, &fmt, &textBrush);
             }
 
             BitBlt(hdc, 0, 0, w, h, memDC, 0, 0, SRCCOPY);
@@ -714,10 +714,10 @@ LRESULT CALLBACK ImageWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
 void UpdateControlLabels() {
     wchar_t buf[64];
-    wsprintf(buf, L"Непрозрачность: %d%%", g_opacityPercent);
+    wsprintf(buf, L"Opacity: %d%%", g_opacityPercent);
     SetWindowText(g_hLblOpacity, buf);
 
-    wsprintf(buf, L"Размытие: %d%%", g_blurPercent);
+    wsprintf(buf, L"Blur: %d%%", g_blurPercent);
     SetWindowText(g_hLblBlur, buf);
 }
 
@@ -726,7 +726,7 @@ void ChooseImageDialog(HWND hwnd) {
     OPENFILENAME ofn = {};
     ofn.lStructSize = sizeof(ofn);
     ofn.hwndOwner = hwnd;
-    ofn.lpstrFilter = L"Изображения (*.png;*.jpg;*.jpeg;*.bmp;*.webp)\0*.png;*.jpg;*.jpeg;*.bmp;*.webp\0Все файлы (*.*)\0*.*\0";
+    ofn.lpstrFilter = L"Images (*.png;*.jpg;*.jpeg;*.bmp;*.webp)\0*.png;*.jpg;*.jpeg;*.bmp;*.webp\0All files (*.*)\0*.*\0";
     ofn.lpstrFile = filename;
     ofn.nMaxFile = MAX_PATH;
     ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
@@ -741,15 +741,15 @@ LRESULT CALLBACK ControlWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
     case WM_CREATE: {
         HFONT hFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
 
-        g_hBtnOpen = CreateWindow(L"BUTTON", L"📁 Выбрать или перетащить фото...", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        g_hBtnOpen = CreateWindow(L"BUTTON", L"📁 Choose or drop an image...", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
             20, 12, 260, 34, hwnd, (HMENU)101, NULL, NULL);
         SendMessage(g_hBtnOpen, WM_SETFONT, (WPARAM)hFont, TRUE);
 
-        g_hBtnFlipH = CreateWindow(L"BUTTON", L"⇄ Отразить (X)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        g_hBtnFlipH = CreateWindow(L"BUTTON", L"⇄ Flip horizontal (X)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
             20, 52, 125, 28, hwnd, (HMENU)102, NULL, NULL);
         SendMessage(g_hBtnFlipH, WM_SETFONT, (WPARAM)hFont, TRUE);
 
-        g_hBtnFlipV = CreateWindow(L"BUTTON", L"⇅ Отразить (Y)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        g_hBtnFlipV = CreateWindow(L"BUTTON", L"⇅ Flip vertical (Y)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
             155, 52, 125, 28, hwnd, (HMENU)103, NULL, NULL);
         SendMessage(g_hBtnFlipV, WM_SETFONT, (WPARAM)hFont, TRUE);
 
@@ -757,7 +757,7 @@ LRESULT CALLBACK ControlWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         RegisterDragDrop(g_hBtnOpen, pBtnTarget);
         pBtnTarget->Release();
 
-        g_hLblOpacity = CreateWindow(L"STATIC", L"Непрозрачность: 70%", WS_CHILD | WS_VISIBLE,
+        g_hLblOpacity = CreateWindow(L"STATIC", L"Opacity: 70%", WS_CHILD | WS_VISIBLE,
             20, 88, 260, 18, hwnd, NULL, NULL, NULL);
         SendMessage(g_hLblOpacity, WM_SETFONT, (WPARAM)hFont, TRUE);
 
@@ -766,7 +766,7 @@ LRESULT CALLBACK ControlWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         SendMessage(g_hTrackOpacity, TBM_SETRANGE, TRUE, MAKELPARAM(10, 100));
         SendMessage(g_hTrackOpacity, TBM_SETPOS, TRUE, g_opacityPercent);
 
-        g_hLblBlur = CreateWindow(L"STATIC", L"Размытие: 0%", WS_CHILD | WS_VISIBLE,
+        g_hLblBlur = CreateWindow(L"STATIC", L"Blur: 0%", WS_CHILD | WS_VISIBLE,
             20, 138, 260, 18, hwnd, NULL, NULL, NULL);
         SendMessage(g_hLblBlur, WM_SETFONT, (WPARAM)hFont, TRUE);
 
@@ -776,10 +776,10 @@ LRESULT CALLBACK ControlWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         SendMessage(g_hTrackBlur, TBM_SETPOS, TRUE, g_blurPercent);
 
         HWND hHint = CreateWindow(L"STATIC",
-            L"Горячие клавиши (глобально):\n"
-            L"• F1 — Скрыть / Показать\n"
-            L"• F2 — Скрыть рамку\n"
-            L"• F3 / F4 — Отразить по X / Y\n",
+            L"Global hotkeys:\n"
+            L"• F1 — Hide / show image\n"
+            L"• F2 — Hide frame\n"
+            L"• F3 / F4 — Flip horizontal / vertical\n",
             WS_CHILD | WS_VISIBLE,
             20, 192, 260, 85, hwnd, NULL, NULL, NULL);
         SendMessage(hHint, WM_SETFONT, (WPARAM)hFont, TRUE);
