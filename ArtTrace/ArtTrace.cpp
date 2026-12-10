@@ -741,15 +741,15 @@ LRESULT CALLBACK ControlWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
     case WM_CREATE: {
         HFONT hFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
 
-        g_hBtnOpen = CreateWindow(L"BUTTON", L"📁 Choose or drop an image...", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        g_hBtnOpen = CreateWindow(L"BUTTON", L"Choose or drop an image...", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
             20, 12, 260, 34, hwnd, (HMENU)101, NULL, NULL);
         SendMessage(g_hBtnOpen, WM_SETFONT, (WPARAM)hFont, TRUE);
 
-        g_hBtnFlipH = CreateWindow(L"BUTTON", L"⇄ Flip horizontal (X)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        g_hBtnFlipH = CreateWindow(L"BUTTON", L"Flip horizontal (X)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
             20, 52, 125, 28, hwnd, (HMENU)102, NULL, NULL);
         SendMessage(g_hBtnFlipH, WM_SETFONT, (WPARAM)hFont, TRUE);
 
-        g_hBtnFlipV = CreateWindow(L"BUTTON", L"⇅ Flip vertical (Y)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        g_hBtnFlipV = CreateWindow(L"BUTTON", L"Flip vertical (Y)", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
             155, 52, 125, 28, hwnd, (HMENU)103, NULL, NULL);
         SendMessage(g_hBtnFlipV, WM_SETFONT, (WPARAM)hFont, TRUE);
 
@@ -777,9 +777,9 @@ LRESULT CALLBACK ControlWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         HWND hHint = CreateWindow(L"STATIC",
             L"Global hotkeys:\n"
-            L"• F1 — Hide / show image\n"
-            L"• F2 — Hide frame\n"
-            L"• F3 / F4 — Flip horizontal / vertical\n",
+            L"F1 - Hide / show image\n"
+            L"F2 - Hide frame\n"
+            L"F3 / F4 - Flip horizontal / vertical\n",
             WS_CHILD | WS_VISIBLE,
             20, 192, 260, 85, hwnd, NULL, NULL, NULL);
         SendMessage(hHint, WM_SETFONT, (WPARAM)hFont, TRUE);
